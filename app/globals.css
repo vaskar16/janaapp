@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  --background: #fffafa;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@theme {
+  --color-rose-50: #fff1f0;
+  --color-rose-100: #ffe0de;
+  --color-rose-200: #ffc2be;
+  --color-rose-300: #ff9991;
+  --color-rose-400: #ff7b75;
+  --color-rose-500: #ff6666;
+  --color-rose-600: #e84f50;
+  --color-rose-700: #c93c42;
+  --color-rose-800: #a72f37;
+  --color-rose-900: #7f272f;
+  --color-rose-950: #4a1f26;
+  --color-slate-50: #fffafa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}

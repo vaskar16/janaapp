@@ -1,0 +1,210 @@
+Build a complete, production-ready Digital Knowledge & Online Services Information Portal using **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**.
+
+### 1. Project Overview
+This website is a bilingual (**Bengali + English**) information portal where users read complete step-by-step guides and then navigate to official government portals via direct links.
+
+### 2. Core Content Categories
+Create 6 main categories (with slugs, icons, and Bengali/English labels):
+1. **Government Services** (`government-services`): Aadhaar, PAN, Voter ID, Ration Card, Driving Licence, Passport, EPFO, etc.
+2. **West Bengal Services** (`west-bengal-services`): Banglarbhumi, E-District, Caste Certificate, Income Certificate, Land Records, Trade Licence, etc.
+3. **Mobile Tips & Tricks** (`mobile-tips`): Android Settings, WhatsApp, Facebook, Instagram, YouTube, Smartphone Tips.
+4. **Government Schemes** (`government-schemes`): Central & West Bengal Government Schemes, Eligibility, Application Process, Status Check.
+5. **AI Tools & Prompts** (`ai-tools`): ChatGPT, AI Photo Editing, Viral Prompts, New AI Tools.
+6. **Cyber Awareness** (`cyber-awareness`): Online Fraud, UPI Scam, Cyber Security, Digital Safety.
+
+### 3. Tech Stack & Free Storage Architecture
+- **Framework:** Next.js 15+ (App Router), TypeScript, Tailwind CSS.
+- **Database / Storage (Free Tier):** Use **Supabase (PostgreSQL)** with a clean abstraction layer in `lib/db.ts` (and provide a local JSON/Markdown fallback mode in `data/articles.json` so the app runs immediately out-of-the-box before Supabase keys are added).
+- **Markdown Rendering:** Use `react-markdown`, `remark-gfm`, and `@tailwindcss/typography` to render rich Markdown tutorials with screenshots, tables, and callouts.
+- **Icons:** `lucide-react`.
+
+### 4. Data Schema for Articles
+Each article must support the following fields:
+- `id`, `slug` (unique URL slug)
+- `title_en`, `title_bn` (English and Bengali titles)
+- `excerpt_en`, `excerpt_bn`
+- `category` (one of the 6 categories)
+- `featuredImage` (URL)
+- `content_en`, `content_bn` (Full Step-by-Step Tutorial in Markdown, supporting embedded screenshot URLs and instructions)
+- `requiredDocuments` (array of strings)
+- `eligibility` (array of strings)
+- `importantInfo` (highlighted notice/warning box text)
+- `officialPortalUrl` (direct link to the official government website)
+- `officialPortalLabel` (e.g., "Visit Banglarbhumi Official Portal")
+- `youtubeVideoUrl` (optional YouTube URL, auto-converted to responsive embed)
+- `tags` (array of strings)
+- `isFeatured` (boolean), `isTrending` (boolean), `isPopularService` (boolean)
+- `views` (number), `createdAt`, `updatedAt`
+
+### 5. Homepage Layout (`/`)
+Design a clean, fast, mobile-responsive, news/portal-style layout:
+- **Header & Navigation:** Logo, category menu, Bengali/English language switcher (`BN | EN`), and quick search trigger.
+- **Hero & Advanced Search Bar:** Instant search across titles, tags, and categories, with category filter chips.
+- **Category Section:** 6 visual cards linking to `/category/[slug]`.
+- **Popular Government Services:** Quick-access grid/strip for high-demand services (Aadhaar, PAN, Banglarbhumi, E-District, Ration Card, etc.).
+- **Featured Posts:** Highlighted editorial grid.
+- **Latest Articles & Trending Articles:** Main feed + sidebar layout.
+- **Advertisement Placements:** Clean, policy-compliant AdSense placeholder components (`<AdSlot slot="header-banner" />`, `<AdSlot slot="in-article" />`, `<AdSlot slot="sidebar" />`) with fixed min-heights to prevent Cumulative Layout Shift (CLS).
+- **Footer:** Quick links, category links, disclaimer ("Not an official government website; informational portal only"), and social media links.
+
+### 6. Article Detail Page (`/articles/[slug]`)
+Display:
+- Breadcrumbs, Category badge, Title, Publish/Updated Date, and Featured Image.
+- **Important Information** callout box.
+- **Eligibility** & **Required Documents** structured checklist cards.
+- **Step-by-Step Tutorial** rendered from Markdown (with responsive styling for screenshots).
+- **Official Government Website** prominent CTA button (`target="_blank" rel="noopener noreferrer"`).
+- **YouTube Video Embed** (responsive 16:9 iframe if URL is provided).
+- **Share Options** (WhatsApp, Facebook, X/Twitter, Copy Link).
+- **In-Article AdSense Slot**.
+- **Related Articles** section (same category, excluding current article).
+
+### 7. Admin Dashboard (`/admin`)
+- Accessible directly at `/admin` with **no login required initially** (add a clear `// TODO: Add authentication middleware later` comment).
+- Features:
+  - List all published articles with **Edit** and **Delete** buttons.
+  - **Create / Edit Article Form** with tabs for English and Bengali content.
+  - Built-in **Markdown Editor with Live Preview** (toolbar buttons for headings, bold, lists, links, and image/screenshot embeds).
+  - Dynamic list inputs for Required Documents and Eligibility.
+  - Inputs for Featured Image URL, Official Portal Link, YouTube URL, Tags, and toggles for Featured / Trending / Popular Service.
+  - API routes (`GET/POST /api/articles` and `GET/PUT/DELETE /api/articles/[id]`).
+
+### 8. Advanced Search Page (`/search`)
+- Supports `?q=` query parameter, category filter, and language-aware matching across both Bengali and English titles, excerpts, and tags.
+
+### 9. SEO, Performance & Integrations
+- Dynamic `generateMetadata` for every article and category page (OpenGraph + Twitter cards).
+- Automatic `app/sitemap.ts` and `app/robots.ts`.
+- JSON-LD `Article` and `HowTo` structured data on article pages.
+- Environment variable hooks in `app/layout.tsx` for **Google Analytics (GA4)** (`NEXT_PUBLIC_GA_ID`), **Google AdSense** (`NEXT_PUBLIC_ADSENSE_ID`), and **Google Search Console** verification meta tag (`NEXT_PUBLIC_GSC_VERIFICATION`).
+- Include 6 realistic sample articles (1 per category, with both English and Bengali content) so the portal looks complete immediately.
+
+### Deliverables
+1. Generate the complete folder structure and all necessary files.
+2. Provide the SQL schema for Supabase (`supabase/schema.sql`).
+3. Provide `.env.example` and step-by-step setup instructions in `README.md`.
+
+## Environment Configuration: Where to Get Each Value
+
+The project includes a template named `.env.example`. Copy it to `.env.local` in the project root and replace the example values with your own. Do not edit `.env.example` with real credentials; keep it as a safe template. In PowerShell, from the project folder, you can copy it with:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Restart the Next.js development server after changing `.env.local`. Next.js reads these values when the server starts.
+
+### Supabase settings
+
+Supabase provides the hosted PostgreSQL database for articles. It is optional when first running the site: with no Supabase URL/key configured, article pages use `data/articles.json`. Follow these steps to connect a Supabase project.
+
+#### A. Create a Supabase project
+
+1. Go to [supabase.com](https://supabase.com/) and sign in or create an account.
+2. Create or choose an organization, then choose **New project**.
+3. Enter a project name, create a strong database password, and select a region close to your users. Save the database password in a password manager; it is not used as either API key below.
+4. Create the project and wait until the dashboard reports that the database is ready.
+
+#### B. Create the articles table
+
+1. Open the project dashboard and select **SQL Editor** in the left navigation.
+2. Choose **New query**.
+3. In VS Code, open this repository's `supabase/schema.sql`, copy its complete contents, and paste them into the Supabase SQL Editor.
+4. Select **Run** and confirm the query completes successfully. This creates `public.articles`, its indexes, and the row-level security policies used by the app. Run this schema once for a new project; if Supabase reports that a policy already exists, do not repeatedly rerun the policy statements.
+5. To verify the table, open **Table Editor** and look for the `articles` table under the `public` schema. You can also run `select count(*) from public.articles;` in the SQL Editor.
+
+#### C. Copy the project URL and API keys
+
+1. In the dashboard, open **Project Settings → API Keys → Publishable and secret API keys**.
+2. Copy the **Project URL** (it resembles `https://abcdefghijk.supabase.co`) into `NEXT_PUBLIC_SUPABASE_URL`. It must be the base project URL only: do not append `/rest/v1/`, `/auth/v1/`, or another API path.
+3. Copy the browser-safe **publishable** key (it starts with `sb_publishable_`) into `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. This key is designed to be public, but database access is still controlled by the table's row-level security policies.
+4. Copy the server-only **secret** key (it starts with `sb_secret_`) into `SUPABASE_SECRET_KEY`. It is an opaque API key, not a JWT. Do not put it in a variable beginning with `NEXT_PUBLIC_`, and never expose it to browser code.
+5. Use the URL and keys from the same Supabase project. Do not use the database password in place of either API key.
+
+#### D. Add the values to this local project
+
+1. From the repository root in PowerShell, create your local environment file:
+   ```powershell
+   Copy-Item .env.example .env.local
+   ```
+2. Open `.env.local` in VS Code. Replace the Supabase example values with the values copied from the dashboard:
+   ```dotenv
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your-key
+   SUPABASE_SECRET_KEY=sb_secret_your-key
+   ```
+3. Do not add quotes around the values unless the value itself requires them. Do not leave placeholder strings such as `your-project-ref` in the file.
+4. Save `.env.local`. It is ignored by Git through `.gitignore`; keep it that way and never commit or share the file.
+5. Stop the running Next.js server with `Ctrl+C`, then start it again:
+   ```powershell
+   npm run dev
+   ```
+   Environment variables are loaded when Next.js starts, so restarting is required after editing `.env.local`.
+
+The database adapter in `lib/db.ts` normalizes the configured URL by stripping trailing slashes and an accidental `/rest/v1` suffix. It uses `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` for public article reads and `SUPABASE_SECRET_KEY` only in its server-only write client. Both keys are opaque strings and are passed directly to `@supabase/supabase-js`; the app does not decode them as JWTs. The schema permits public reads and restricts writes to the secret-key client. The app does not automatically copy the six JSON sample articles into Supabase. A newly created, empty `articles` table therefore returns no article rows; create records in the admin dashboard or add them through a trusted server-side process. If Supabase is unconfigured or a database read fails, the adapter falls back to the local JSON data.
+
+#### E. Verify the connection
+
+1. Open `http://localhost:3000/api/articles`. A successful connection returns JSON from the Supabase `articles` table. An empty array (`[]`) means the table is reachable but has no records yet.
+2. Open `http://localhost:3000/admin`, create a test article, and save it. Then check **Table Editor → public → articles** in Supabase to confirm the row was stored.
+3. Edit or delete the test article from the admin page and verify the corresponding database change.
+4. If the homepage continues showing only the bundled sample data, inspect the server terminal and verify the URL, keys, table name, and schema. The app falls back to JSON when a database read returns an error, so a rendered page alone does not prove the database is connected.
+
+#### Troubleshooting
+
+- **Invalid API key / unauthorized:** Ensure the URL and keys belong to the same project, and copy the key without extra spaces or quotes.
+- **Table or relation not found:** Run `supabase/schema.sql` in that project's SQL Editor and verify the table is named `public.articles`.
+- **API returns `[]`:** The database is connected but has no article records yet; the JSON samples are not seeded automatically.
+- **Admin cannot save:** Confirm the server has `SUPABASE_SECRET_KEY`, restart Next.js, and check the server terminal/API response for the database error.
+- **Changes do not appear after editing `.env.local`:** Stop and restart `npm run dev`.
+
+**Important admin security warning:** The initial `/admin` dashboard and article-writing API are intentionally unauthenticated. Because the server uses the secret key for writes, anyone who can reach a deployed API could potentially create, change, or delete database records. Do not deploy this version publicly with `SUPABASE_SECRET_KEY` configured until authentication and authorization have been added to both the dashboard and API routes. Keeping the key server-only does not secure an unauthenticated API.
+
+### Site URL
+
+`NEXT_PUBLIC_SITE_URL` is the canonical public base URL used to generate sitemap and robots links. For local development, keep:
+
+```dotenv
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
+
+Before deploying, change it to the real HTTPS site origin, for example `https://www.example.com` (no trailing slash). Use the same public host that visitors and search engines should use.
+
+### Google Analytics 4 (optional)
+
+1. Sign in to [Google Analytics](https://analytics.google.com/) with the Google account that should own the property.
+2. Create an Analytics **Account** if needed, then create a **GA4 Property** for the site.
+3. In the property, go to **Admin → Data streams → Web → Add stream**. Enter the deployed website URL and a stream name.
+4. Copy the **Measurement ID** beginning with `G-` (not the numeric property ID) into `NEXT_PUBLIC_GA_ID`.
+5. Leave `NEXT_PUBLIC_GA_ID=` blank to keep Analytics disabled. For local testing, use the same property only if you want development visits included in its reports.
+
+### Google AdSense (optional)
+
+1. Apply for an account at [Google AdSense](https://www.google.com/adsense/) using the Google account and website you control.
+2. Add and verify your website, complete the required account/payment details, and wait for Google to approve the site. Approval is not automatic.
+3. In AdSense, find your publisher ID. It has the form `pub-` followed by digits. Put only the digits into `NEXT_PUBLIC_ADSENSE_ID` because the app adds the `ca-pub-` prefix itself. For example, a publisher ID shown as `pub-1234567890123456` means the value should be `1234567890123456`.
+4. Leave `NEXT_PUBLIC_ADSENSE_ID=` blank until you have an approved account and the correct publisher ID. The visible ad slots are placeholders; a publisher ID alone does not create ad units or guarantee ads will appear. Follow AdSense's current setup and policy requirements before enabling live ads.
+
+### Google Search Console verification (optional)
+
+1. Open [Google Search Console](https://search.google.com/search-console/) and add your website as a property. A **URL-prefix** property is usually simplest for this setup.
+2. Choose the **HTML tag** verification method. Google shows a tag similar to `<meta name="google-site-verification" content="some-verification-token" />`.
+3. Copy only the text inside the `content` value into `NEXT_PUBLIC_GSC_VERIFICATION`; do not paste the whole HTML tag.
+4. Complete verification in Search Console. Leave the variable blank if you are not setting up Search Console yet.
+
+### Example completed local file
+
+Use your real values in `.env.local` (never copy this example as if its placeholder values were working credentials):
+
+```dotenv
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your-key
+SUPABASE_SECRET_KEY=sb_secret_your-key
+
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_GA_ID=
+NEXT_PUBLIC_ADSENSE_ID=
+NEXT_PUBLIC_GSC_VERIFICATION=
+```
+
+Keep `.env.local` private and out of Git. `.gitignore` ignores local `.env*` files while allowing the placeholder-only `.env.example` template to be committed. For deployment, add the needed values using the hosting provider's environment-variable settings; use the production site URL, and only configure the server-only Supabase secret after protecting the admin and API routes with authentication.
