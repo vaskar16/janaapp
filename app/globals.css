@@ -2,7 +2,7 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --background: #fffafa;
+  --background: #fff8f6;
   --foreground: #0f172a;
 }
 
@@ -28,16 +28,12 @@
   --color-slate-50: #fffafa;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   margin: 0;
-  background: var(--background);
+  background:
+    radial-gradient(ellipse at 2% 0%, rgb(255 102 102 / 9%), transparent 28rem),
+    radial-gradient(ellipse at 98% 15%, rgb(255 194 190 / 16%), transparent 34rem),
+    var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }

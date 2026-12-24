@@ -44,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           />
         )}
       </head>
-      <body className="min-h-full bg-slate-50">
+      <body className="min-h-full">
         {gaId && (
           <>
             <Script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />

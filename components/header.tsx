@@ -11,7 +11,8 @@ export function Header() {
   const { language, setLanguage, text } = useLanguage();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-rose-100 bg-white/95 shadow-[0_2px_12px_rgba(74,31,38,0.05)] backdrop-blur">
+      <div aria-hidden="true" className="h-[3px] bg-gradient-to-r from-rose-900 via-rose-500 to-rose-200" />
       <div className="mx-auto max-w-7xl px-4">
         <div className="flex h-14 items-center justify-between gap-3">
           <Link href="/" className="flex min-w-fit items-center gap-2">
