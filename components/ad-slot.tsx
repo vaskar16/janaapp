@@ -13,7 +13,7 @@ export function AdSlot({ slot }: { slot: "header-banner" | "in-article" | "sideb
   return (
     <aside
       aria-label={text.advertisement}
-      className={`${heights[slot]} flex items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 text-center text-xs font-semibold uppercase tracking-widest text-slate-400`}
+      className={`${heights[slot]} flex items-center justify-center rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 text-center text-xs font-semibold uppercase tracking-widest text-slate-400`}
     >
       {text.advertisement}
     </aside>

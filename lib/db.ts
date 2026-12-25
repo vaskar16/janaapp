@@ -1,11 +1,11 @@
 import "server-only";
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import articlesFallback from "@/data/articles.json";
 import type { Article } from "./types";
 
 let publicSupabase: SupabaseClient | null = null;
 let adminSupabase: SupabaseClient | null = null;
+const articleImageBucket = "article-images";
 
 function getSupabaseBaseUrl() {
   const configuredUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
@@ -13,11 +13,15 @@ function getSupabaseBaseUrl() {
   return configuredUrl.replace(/\/+$/, "").replace(/\/rest\/v1$/i, "").replace(/\/+$/, "");
 }
 
-function getPublicSupabase() {
+function getPublicSupabase(): SupabaseClient {
   const url = getSupabaseBaseUrl();
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
-  if (!url || !key) return null;
+  if (!url || !key) {
+    throw new Error(
+      "Supabase article reads require NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.",
+    );
+  }
   if (!publicSupabase) {
     publicSupabase = createClient(url, key, {
       auth: { persistSession: false, autoRefreshToken: false },
@@ -43,46 +47,65 @@ function getAdminSupabase() {
   return adminSupabase;
 }
 
-function fallbackArticles(): Article[] {
-  return articlesFallback as Article[];
-}
-
 export async function getArticles(): Promise<Article[]> {
   const client = getPublicSupabase();
-  if (!client) return fallbackArticles();
-
   const { data, error } = await client
     .from("articles")
     .select("*")
     .order("created_at", { ascending: false });
 
-  if (error) return fallbackArticles();
+  if (error) throw error;
   return (data || []).map(mapSupabaseArticle);
 }
 
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
   const client = getPublicSupabase();
-  if (!client) return fallbackArticles().find((article) => article.slug === slug) || null;
-
   const { data, error } = await client.from("articles").select("*").eq("slug", slug).maybeSingle();
-  if (error || !data) return fallbackArticles().find((article) => article.slug === slug) || null;
+  if (error) throw error;
+  if (!data) return null;
   return mapSupabaseArticle(data);
 }
 
 export async function getArticleById(id: string): Promise<Article | null> {
   const client = getPublicSupabase();
-  if (!client) return fallbackArticles().find((article) => article.id === id) || null;
-
   const { data, error } = await client.from("articles").select("*").eq("id", id).maybeSingle();
-  if (error || !data) return fallbackArticles().find((article) => article.id === id) || null;
+  if (error) throw error;
+  if (!data) return null;
   return mapSupabaseArticle(data);
 }
 
 export async function createArticle(article: Article): Promise<Article> {
   const client = getAdminSupabase();
   const { data, error } = await client.from("articles").insert(mapArticleForSupabase(article)).select("*").single();
-  if (error) throw new Error(error.message);
+  if (error) throw error;
   return mapSupabaseArticle(data);
+}
+
+export async function importArticles(articles: Article[]): Promise<Article[]> {
+  const client = getAdminSupabase();
+  const rows = articles.map((article) => ({
+    ...mapArticleForSupabase(article),
+    updated_at: new Date().toISOString(),
+  }));
+  const { data, error } = await client
+    .from("articles")
+    .upsert(rows, { onConflict: "slug" })
+    .select("*");
+  if (error) throw error;
+  return (data || []).map(mapSupabaseArticle);
+}
+
+export async function uploadArticleImage(file: File, extension: string): Promise<string> {
+  const client = getAdminSupabase();
+  const path = `${crypto.randomUUID()}.${extension}`;
+  const { data, error } = await client.storage.from(articleImageBucket).upload(path, file, {
+    cacheControl: "31536000",
+    contentType: file.type,
+    upsert: false,
+  });
+  if (error) throw error;
+
+  return client.storage.from(articleImageBucket).getPublicUrl(data.path).data.publicUrl;
 }
 
 export async function updateArticle(id: string, article: Article): Promise<Article> {
@@ -93,14 +116,14 @@ export async function updateArticle(id: string, article: Article): Promise<Artic
     .eq("id", id)
     .select("*")
     .single();
-  if (error) throw new Error(error.message);
+  if (error) throw error;
   return mapSupabaseArticle(data);
 }
 
 export async function deleteArticle(id: string): Promise<void> {
   const client = getAdminSupabase();
   const { error } = await client.from("articles").delete().eq("id", id);
-  if (error) throw new Error(error.message);
+  if (error) throw error;
 }
 
 function mapSupabaseArticle(row: Record<string, unknown>): Article {

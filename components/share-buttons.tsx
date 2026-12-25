@@ -21,13 +21,13 @@ export function ShareButtons({ title }: { title: string }) {
 
   return (
     <div className="flex flex-wrap gap-2">
-      <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="flex h-10 items-center gap-2 rounded-lg bg-rose-700 px-3 text-sm font-bold text-white">
+      <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="flex h-10 items-center gap-2 rounded-md bg-[#1f7a52] px-3 text-sm font-bold text-white">
         <MessageCircle size={16} /> {text.whatsapp}
       </a>
-      <a href={facebook} target="_blank" rel="noopener noreferrer" className="flex h-10 items-center gap-2 rounded-lg bg-rose-700 px-3 text-sm font-bold text-white">
+      <a href={facebook} target="_blank" rel="noopener noreferrer" className="flex h-10 items-center gap-2 rounded-md bg-[#12345b] px-3 text-sm font-bold text-white">
         <Share2 size={16} /> {text.facebook}
       </a>
-      <a href={twitter} target="_blank" rel="noopener noreferrer" className="flex h-10 items-center gap-2 rounded-lg bg-rose-700 px-3 text-sm font-bold text-white">
+      <a href={twitter} target="_blank" rel="noopener noreferrer" className="flex h-10 items-center gap-2 rounded-md bg-slate-700 px-3 text-sm font-bold text-white">
         {text.xTwitter}
       </a>
       <button onClick={copyLink} className="flex h-10 items-center gap-2 rounded-lg border border-slate-200 px-3 text-sm font-bold text-slate-700">

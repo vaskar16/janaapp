@@ -15,8 +15,8 @@ export function CategoryContent({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8">
-      <div className="border-b-2 border-rose-500 bg-white px-5 py-5">
-        <p className="text-sm font-bold text-rose-800">{text.categories[slug]}</p>
+      <div className="rounded-lg border border-slate-200 border-l-4 border-l-[#ff9966] bg-white px-5 py-5 shadow-sm">
+        <p className="text-sm font-bold text-[#1d4e89]">{text.categories[slug]}</p>
         <h1 className="mt-1 text-2xl font-black text-slate-950">{text.categories[slug]}</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">{text.categoryDescriptions[slug]}</p>
       </div>

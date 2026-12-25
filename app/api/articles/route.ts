@@ -3,7 +3,15 @@ import { createArticle, getArticles } from "@/lib/db";
 import type { Article } from "@/lib/types";
 
 export async function GET() {
-  return NextResponse.json(await getArticles());
+  try {
+    return NextResponse.json(await getArticles());
+  } catch (error) {
+    console.error("GET /api/articles failed:", error);
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : "Could not load articles" },
+      { status: 500 },
+    );
+  }
 }
 
 export async function POST(request: Request) {
@@ -21,6 +29,7 @@ export async function POST(request: Request) {
     });
     return NextResponse.json(article, { status: 201 });
   } catch (error) {
+    console.error("POST /api/articles failed:", error);
     return NextResponse.json({ error: error instanceof Error ? error.message : "Could not create article" }, { status: 500 });
   }
 }

@@ -40,7 +40,7 @@ export function SearchResults({
     <div>
       <h1 className="text-3xl font-black text-slate-950">{text.searchPageTitle}</h1>
       <p className="mt-2 text-slate-600">{text.searchPageDescription}</p>
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
         <div className="flex flex-col gap-3 md:flex-row">
           <label className="flex flex-1 items-center gap-3 rounded-xl border border-slate-200 px-4">
             <Search size={18} className="text-slate-400" />

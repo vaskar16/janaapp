@@ -9,11 +9,11 @@ export function Footer() {
   const { text } = useLanguage();
 
   return (
-    <footer className="mt-16 border-t border-slate-200 bg-slate-950 text-slate-300">
+    <footer className="mt-16 border-t-4 border-[#ff9966] bg-[#102a46] text-slate-300">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-4">
         <div>
           <div className="flex items-center gap-2 text-white">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-rose-700 font-black text-white">জ</span>
+            <span className="grid h-9 w-9 place-items-center rounded-md bg-[#1d4e89] font-black text-white">জ</span>
             <strong>{text.brand}</strong>
           </div>
           <p className="mt-4 text-sm leading-6 text-slate-400">
@@ -42,7 +42,7 @@ export function Footer() {
           <h3 className="font-bold text-white">{text.followUs}</h3>
           <div className="mt-4 flex gap-2">
             {[AtSign, Play, Share2].map((Icon, index) => (
-              <a key={index} href="#" aria-label={text.socialLabel} className="grid h-9 w-9 place-items-center rounded-lg bg-slate-800 hover:bg-rose-700">
+              <a key={index} href="#" aria-label={text.socialLabel} className="grid h-9 w-9 place-items-center rounded-md border border-slate-600 text-slate-200 hover:border-blue-300 hover:text-white">
                 <Icon size={16} />
               </a>
             ))}

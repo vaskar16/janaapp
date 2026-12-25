@@ -25,16 +25,16 @@ export function ArticleDetailContent({
   return (
     <div className="mx-auto max-w-7xl px-4 py-8">
       <nav className="mb-5 flex flex-wrap items-center gap-2 text-sm text-slate-500">
-        <Link href="/" className="hover:text-rose-700">{text.home}</Link>
+        <Link href="/" className="hover:text-[#1d4e89]">{text.home}</Link>
         <span>/</span>
-        <Link href={`/category/${article.category}`} className="hover:text-rose-700">{text.categories[article.category]}</Link>
+        <Link href={`/category/${article.category}`} className="hover:text-[#1d4e89]">{text.categories[article.category]}</Link>
         <span>/</span>
         <span className="text-slate-700">{title}</span>
       </nav>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
         <article>
-          <span className="rounded-full bg-rose-50 px-3 py-1 text-xs font-bold text-rose-800">{text.categories[article.category]}</span>
+          <span className="rounded-md border border-[#ff9966]/40 bg-[#fff7f2] px-3 py-1 text-xs font-bold text-[#12345b]">{text.categories[article.category]}</span>
           <h1 className="mt-4 text-3xl font-black leading-tight text-slate-950 md:text-4xl">{title}</h1>
           <p className="mt-3 text-lg leading-7 text-slate-600">{excerpt}</p>
           <div className="mt-4 flex flex-wrap gap-4 text-xs font-semibold text-slate-500">
@@ -62,7 +62,7 @@ export function ArticleDetailContent({
             href={article.officialPortalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 flex min-h-14 items-center justify-center rounded-lg bg-rose-800 px-6 py-3 text-center font-bold text-white hover:bg-rose-900"
+            className="mt-8 flex min-h-14 items-center justify-center rounded-lg bg-[#12345b] px-6 py-3 text-center font-bold text-white shadow-sm hover:bg-[#0b2a4b]"
           >
             {article.officialPortalLabel}
           </a>
@@ -77,7 +77,7 @@ export function ArticleDetailContent({
           <AdSlot slot="sidebar" />
           <div className="rounded-lg border border-slate-200 bg-white p-5">
             <h2 className="font-black text-slate-950">{text.quickLinks}</h2>
-            <Link href={`/category/${article.category}`} className="mt-3 block text-sm font-bold text-rose-800">
+            <Link href={`/category/${article.category}`} className="mt-3 block text-sm font-bold text-[#1d4e89]">
               {text.moreCategoryGuides}
             </Link>
           </div>

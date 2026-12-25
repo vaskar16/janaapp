@@ -14,7 +14,8 @@ Create 6 main categories (with slugs, icons, and Bengali/English labels):
 
 ### 3. Tech Stack & Free Storage Architecture
 - **Framework:** Next.js 15+ (App Router), TypeScript, Tailwind CSS.
-- **Database / Storage (Free Tier):** Use **Supabase (PostgreSQL)** with a clean abstraction layer in `lib/db.ts` (and provide a local JSON/Markdown fallback mode in `data/articles.json` so the app runs immediately out-of-the-box before Supabase keys are added).
+- **Database / Storage (Free Tier):** Use **Supabase (PostgreSQL)** as the only runtime source of article content with a clean abstraction layer in `lib/db.ts`. Articles may be authored/imported as JSON or Markdown files through the admin dashboard, but must be saved to Supabase before they appear on the site.
+- Store uploaded article photos in a public Supabase Storage bucket; the articles table continues to store the resulting public image URL.
 - **Markdown Rendering:** Use `react-markdown`, `remark-gfm`, and `@tailwindcss/typography` to render rich Markdown tutorials with screenshots, tables, and callouts.
 - **Icons:** `lucide-react`.
 
@@ -66,7 +67,7 @@ Display:
   - **Create / Edit Article Form** with tabs for English and Bengali content.
   - Built-in **Markdown Editor with Live Preview** (toolbar buttons for headings, bold, lists, links, and image/screenshot embeds).
   - Dynamic list inputs for Required Documents and Eligibility.
-  - Inputs for Featured Image URL, Official Portal Link, YouTube URL, Tags, and toggles for Featured / Trending / Popular Service.
+  - Upload controls for featured and inline article images, plus inputs for Official Portal Link, YouTube URL, Tags, and toggles for Featured / Trending / Popular Service.
   - API routes (`GET/POST /api/articles` and `GET/PUT/DELETE /api/articles/[id]`).
 
 ### 8. Advanced Search Page (`/search`)
@@ -77,7 +78,8 @@ Display:
 - Automatic `app/sitemap.ts` and `app/robots.ts`.
 - JSON-LD `Article` and `HowTo` structured data on article pages.
 - Environment variable hooks in `app/layout.tsx` for **Google Analytics (GA4)** (`NEXT_PUBLIC_GA_ID`), **Google AdSense** (`NEXT_PUBLIC_ADSENSE_ID`), and **Google Search Console** verification meta tag (`NEXT_PUBLIC_GSC_VERIFICATION`).
-- Include 6 realistic sample articles (1 per category, with both English and Bengali content) so the portal looks complete immediately.
+- Do not bundle sample articles or use local article-file fallbacks. The site reads article content only from Supabase.
+- Allow articles to be imported to Supabase from a JSON object/array or an English Markdown guide with JSON frontmatter.
 
 ### Deliverables
 1. Generate the complete folder structure and all necessary files.
@@ -96,7 +98,7 @@ Restart the Next.js development server after changing `.env.local`. Next.js read
 
 ### Supabase settings
 
-Supabase provides the hosted PostgreSQL database for articles. It is optional when first running the site: with no Supabase URL/key configured, article pages use `data/articles.json`. Follow these steps to connect a Supabase project.
+Supabase provides the hosted PostgreSQL database and is required for article pages and article APIs. Configure a valid Supabase project before running the site. Follow these steps to connect a Supabase project.
 
 #### A. Create a Supabase project
 
@@ -141,7 +143,7 @@ Supabase provides the hosted PostgreSQL database for articles. It is optional wh
    ```
    Environment variables are loaded when Next.js starts, so restarting is required after editing `.env.local`.
 
-The database adapter in `lib/db.ts` normalizes the configured URL by stripping trailing slashes and an accidental `/rest/v1` suffix. It uses `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` for public article reads and `SUPABASE_SECRET_KEY` only in its server-only write client. Both keys are opaque strings and are passed directly to `@supabase/supabase-js`; the app does not decode them as JWTs. The schema permits public reads and restricts writes to the secret-key client. The app does not automatically copy the six JSON sample articles into Supabase. A newly created, empty `articles` table therefore returns no article rows; create records in the admin dashboard or add them through a trusted server-side process. If Supabase is unconfigured or a database read fails, the adapter falls back to the local JSON data.
+The database adapter in `lib/db.ts` normalizes the configured URL by stripping trailing slashes and an accidental `/rest/v1` suffix. It uses `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` for public article reads and `SUPABASE_SECRET_KEY` only in its server-only write client. Both keys are opaque strings and are passed directly to `@supabase/supabase-js`; the app does not decode them as JWTs. The schema permits public reads and restricts writes to the secret-key client. A newly created, empty `articles` table returns no article rows; create records through the admin dashboard or import a JSON/Markdown file there. If Supabase is unconfigured or a database read fails, the error is surfaced; there is no local article fallback.
 
 #### E. Verify the connection
 

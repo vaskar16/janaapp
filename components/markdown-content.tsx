@@ -13,7 +13,7 @@ export function MarkdownContent({ content }: { content: string }) {
           <img src={String(src)} alt={alt || ""} className="my-6 h-auto w-full rounded-xl border border-slate-200" />
         ),
         blockquote: ({ children }) => (
-          <blockquote className="not-italic border-l-4 border-rose-500 bg-rose-50 px-5 py-3 text-slate-700">
+          <blockquote className="not-italic border-l-4 border-[#1d4e89] bg-blue-50 px-5 py-3 text-slate-700">
             {children}
           </blockquote>
         ),

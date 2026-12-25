@@ -10,7 +10,7 @@ export function ArticleContent({ article }: { article: Article }) {
 
   return (
     <div>
-      <div className="mb-7 rounded-xl border border-amber-200 bg-amber-50 p-5">
+      <div className="mb-7 rounded-lg border border-amber-200 border-l-4 border-l-amber-500 bg-amber-50 p-5">
         <h2 className="font-bold text-amber-900">{text.importantInformation}</h2>
         <p className="mt-2 text-sm leading-6 text-amber-950">{article.importantInfo}</p>
       </div>
@@ -40,7 +40,7 @@ export function ArticleContent({ article }: { article: Article }) {
         </section>
       </div>
 
-      <div className="prose prose-slate mt-8 max-w-none prose-headings:text-slate-950 prose-a:text-rose-700">
+      <div className="prose prose-slate mt-8 max-w-none prose-headings:text-slate-950 prose-a:text-[#1d4e89]">
         <MarkdownContent content={language === "bn" ? article.content_bn : article.content_en} />
       </div>
     </div>
